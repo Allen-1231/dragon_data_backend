@@ -1,4 +1,7 @@
+import SkillDemand from '../charts/SkillDemand';
+
 import React from 'react';
+
 import {
   DesktopOutlined,
   FileOutlined,
@@ -83,7 +86,7 @@ const AppLayout = ({ theme, setTheme }) => {
             mode="inline"
             defaultSelectedKeys={['1']}
             items={items}
-            style={{ 
+            style={{
               borderInlineEnd: 'none',
               paddingTop: 20, // 改在這裡加上頂部列與下方區域的間距 20px，讓選單往下移但邊框線不中斷
             }}
@@ -93,7 +96,7 @@ const AppLayout = ({ theme, setTheme }) => {
           <div
             style={borderStyle}
           >
-            好多圖表ㄛ
+            <SkillDemand />
           </div>
         </Content>
       </Layout>
