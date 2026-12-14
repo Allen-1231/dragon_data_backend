@@ -62,3 +62,5 @@ export function chartTheme(isDark) {
 
 export const formatNumber = (n) => Number(n).toLocaleString('zh-TW', { maximumFractionDigits: 0 });
 export const formatPercent = (r) => `${(r * 100).toFixed(1)}%`;
+// 略大於 AntD Sider 收合動畫時間（200ms），避免動畫過程逐幀重繪 SVG
+export const CHART_RESIZE_DEBOUNCE = 220;

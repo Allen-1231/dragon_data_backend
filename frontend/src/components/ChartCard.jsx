@@ -1,7 +1,7 @@
 // 共用外框
 import { Alert, Card, Spin } from 'antd';
 
-const ChartCard = ({ title, subtitle, loading, error, chart, height = 360 }) => {
+const ChartCard = ({ title, subtitle, extra, loading, error, chart, height = 360 }) => {
   let body;
   if (error) {
     body = <Alert type="error" showIcon message="讀取資料失敗" description={error.message} />;
@@ -12,7 +12,15 @@ const ChartCard = ({ title, subtitle, loading, error, chart, height = 360 }) => 
   }
 
   return (
-    <Card title={<div><div>{title}</div>{subtitle && <div style={{ fontSize: 14, fontWeight: 400 }}>{subtitle}</div>}</div>}>
+    <Card
+      title={
+        <div>
+          <div>{title}</div>
+          {subtitle && <div style={{ fontSize: 14, fontWeight: 400 }}>{subtitle}</div>}
+        </div>
+      }
+      extra={extra}
+    >
       {body}
     </Card>
   );

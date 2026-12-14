@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   BarChartOutlined,
+  DashboardOutlined,
   DollarOutlined,
   EnvironmentOutlined,
   LineChartOutlined,
@@ -12,6 +13,7 @@ import {
 } from '@ant-design/icons';
 import { Button, Layout, Menu, theme as antdTheme } from 'antd';
 
+import OverviewPage from '../pages/OverviewPage';
 import SkillsPage from '../pages/SkillPage';
 import CityPage from '../pages/CityPage';
 import SalaryPage from '../pages/SalaryPage';
@@ -22,6 +24,7 @@ const { Header, Content, Sider } = Layout;
 
 // 選單項目與對應頁面
 const PAGES = [
+  { key: 'overview', icon: DashboardOutlined, label: '圖表總覽', page: OverviewPage },
   { key: 'skills', icon: BarChartOutlined, label: '技能需求', page: SkillsPage },
   { key: 'city', icon: EnvironmentOutlined, label: '地區分布', page: CityPage },
   { key: 'salary', icon: DollarOutlined, label: '薪資分布', page: SalaryPage },
@@ -35,8 +38,36 @@ const items = PAGES.map(({ key, icon, label }) => ({
   label,
 }));
 
-const AppLayout = ({ theme, setTheme }) => {
+const AppSider = ({ theme, colorBorder, pageKey, onSelectPage }) => {
   const [collapsed, setCollapsed] = React.useState(false);
+
+  return (
+    <Sider
+      collapsible
+      collapsed={collapsed}
+      theme={theme}
+      width={190}            // 側邊欄欄位寬度
+      collapsedWidth={50}    // 收合時側邊欄欄位寬度
+      trigger={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+      onCollapse={setCollapsed}
+      style={{ borderRight: `1px solid ${colorBorder}` }}
+    >
+      <Menu
+        theme={theme}
+        mode="inline"
+        selectedKeys={[pageKey]}
+        onClick={({ key }) => onSelectPage(key)}
+        items={items}
+        style={{
+          borderInlineEnd: 'none',
+          paddingTop: 20, // 改在這裡加上頂部列與下方區域的間距 20px，讓選單往下移但邊框線不中斷
+        }}
+      />
+    </Sider>
+  );
+};
+
+const AppLayout = ({ theme, setTheme }) => {
   const [pageKey, setPageKey] = React.useState(PAGES[0].key);
   const {
     token: { colorBorder },
@@ -74,29 +105,13 @@ const AppLayout = ({ theme, setTheme }) => {
         />
       </Header>
       <Layout>
-        <Sider
-          collapsible
-          collapsed={collapsed}
+        <AppSider
           theme={theme}
-          width={190}            // 側邊欄欄位寬度
-          collapsedWidth={50}    // 收合時側邊欄欄位寬度
-          trigger={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
-          onCollapse={setCollapsed}
-          style={{ borderRight: `1px solid ${colorBorder}` }}
-        >
-          <Menu
-            theme={theme}
-            mode="inline"
-            selectedKeys={[pageKey]}
-            onClick={({ key }) => setPageKey(key)}
-            items={items}
-            style={{ 
-              borderInlineEnd: 'none',
-              paddingTop: 20, // 改在這裡加上頂部列與下方區域的間距 20px，讓選單往下移但邊框線不中斷
-            }}
-          />
-        </Sider>
-        <Content style={{ margin: 24 }}>
+          colorBorder={colorBorder}
+          pageKey={pageKey}
+          onSelectPage={setPageKey}
+        />
+        <Content style={{ margin: 24, minWidth: 0 }}>
           <Page isDark={isDark} />
         </Content>
       </Layout>

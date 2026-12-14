@@ -1,3 +1,16 @@
 body {
   margin: 0;
 }
+
+/* 雙欄圖表網格：依視窗寬度維持一排 2 個等比例分配，不因側邊欄收合而跳成 3 欄縮小 */
+.chart-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 1024px) {
+  .chart-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
