@@ -1,45 +1,48 @@
-import SkillDemand from '../charts/SkillDemand';
-
 import React from 'react';
-
 import {
-  DesktopOutlined,
-  FileOutlined,
+  BarChartOutlined,
+  DollarOutlined,
+  EnvironmentOutlined,
+  LineChartOutlined,
   MenuFoldOutlined,
   MenuUnfoldOutlined,
-  PieChartOutlined,
-  TeamOutlined,
+  TableOutlined,
   SunOutlined,
   MoonOutlined,
 } from '@ant-design/icons';
 import { Button, Layout, Menu, theme as antdTheme } from 'antd';
 
+import SkillsPage from '../pages/SkillPage';
+import CityPage from '../pages/CityPage';
+import SalaryPage from '../pages/SalaryPage';
+import TrendPage from '../pages/TrendPage';
+import JobsPage from '../pages/JobsPage';
+
 const { Header, Content, Sider } = Layout;
 
-const items = [PieChartOutlined, DesktopOutlined, TeamOutlined, FileOutlined].map(
-  (icon, index) => ({
-    key: String(index + 1),
-    icon: React.createElement(icon),
-    label: `nav ${index + 1}`,
-  }),
-);
+// 選單項目與對應頁面
+const PAGES = [
+  { key: 'skills', icon: BarChartOutlined, label: '技能需求', page: SkillsPage },
+  { key: 'city', icon: EnvironmentOutlined, label: '地區分布', page: CityPage },
+  { key: 'salary', icon: DollarOutlined, label: '薪資分布', page: SalaryPage },
+  { key: 'trend', icon: LineChartOutlined, label: '產業趨勢', page: TrendPage },
+  { key: 'jobs', icon: TableOutlined, label: '職缺列表', page: JobsPage },
+];
+
+const items = PAGES.map(({ key, icon, label }) => ({
+  key,
+  icon: React.createElement(icon),
+  label,
+}));
 
 const AppLayout = ({ theme, setTheme }) => {
   const [collapsed, setCollapsed] = React.useState(false);
+  const [pageKey, setPageKey] = React.useState(PAGES[0].key);
   const {
-    token: { colorBgContainer, borderRadiusLG, colorBorder },
+    token: { colorBorder },
   } = antdTheme.useToken();
   const isDark = theme === 'dark';
-
-  // 圖表邊框樣式設計
-  const borderStyle = {
-    padding: 24,
-    minHeight: 650,
-    background: colorBgContainer,
-    borderRadius: borderRadiusLG,
-    border: isDark ? '1px solid rgba(0,212,255,0.25)' : `1px solid ${colorBorder}`,
-    boxShadow: isDark ? '0 0 24px rgba(0,212,255,0.08)' : 'none',
-  }
+  const Page = PAGES.find((p) => p.key === pageKey).page;
 
   return (
     <Layout style={{ minHeight: '100vh' }}>
@@ -75,7 +78,7 @@ const AppLayout = ({ theme, setTheme }) => {
           collapsible
           collapsed={collapsed}
           theme={theme}
-          width={170}            // 側邊欄欄位寬度
+          width={190}            // 側邊欄欄位寬度
           collapsedWidth={50}    // 收合時側邊欄欄位寬度
           trigger={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
           onCollapse={setCollapsed}
@@ -84,20 +87,17 @@ const AppLayout = ({ theme, setTheme }) => {
           <Menu
             theme={theme}
             mode="inline"
-            defaultSelectedKeys={['1']}
+            selectedKeys={[pageKey]}
+            onClick={({ key }) => setPageKey(key)}
             items={items}
-            style={{
+            style={{ 
               borderInlineEnd: 'none',
               paddingTop: 20, // 改在這裡加上頂部列與下方區域的間距 20px，讓選單往下移但邊框線不中斷
             }}
           />
         </Sider>
-        <Content style={{ margin: '24px 16px 0' }}>
-          <div
-            style={borderStyle}
-          >
-            <SkillDemand />
-          </div>
+        <Content style={{ margin: 24 }}>
+          <Page isDark={isDark} />
         </Content>
       </Layout>
     </Layout>
