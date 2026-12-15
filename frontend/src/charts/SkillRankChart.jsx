@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { Bar, BarChart, CartesianGrid, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
 import { useApi } from '../api';
@@ -7,9 +8,17 @@ import { CHART_RESIZE_DEBOUNCE, chartTheme, formatNumber, formatPercent } from '
 /**
  * 技能需求排行長條圖（/api/job/skills）。
  */
-const SkillRankChart = ({ isDark, height = 360 }) => {
+const SkillRankChart = ({ isDark, height = 360, filters = {} }) => {
   const t = chartTheme(isDark);
   const skills = useApi('/api/job/skills');
+
+  const rows = useMemo(
+    () =>
+      filters.skill
+        ? skills.data?.filter((r) => r.skill_demand === filters.skill)
+        : skills.data,
+    [skills.data, filters.skill],
+  );
 
   return (
     <ChartCard
@@ -17,14 +26,22 @@ const SkillRankChart = ({ isDark, height = 360 }) => {
       subtitle="每個技能被多少職缺要求（Yourator＋iPAS）"
       loading={skills.loading}
       error={skills.error}
+      empty={!skills.loading && !skills.error && (!rows || rows.length === 0)}
       height={height}
       chart={
         <ResponsiveContainer debounce={CHART_RESIZE_DEBOUNCE}>
-          <BarChart data={skills.data} layout="vertical" margin={{ left: 8, right: 96 }} barCategoryGap={10}>
+          <BarChart data={rows} layout="vertical" margin={{ left: 8, right: 96 }} barCategoryGap={10}>
             <CartesianGrid horizontal={false} stroke={t.grid} />
             <XAxis
               type="number"
-              domain={[0, (max) => Math.ceil(max / 50) * 50]}
+              domain={[
+                0,
+                (max) => {
+                  if (!Number.isFinite(max) || max <= 0) return 10;
+                  const step = max > 100 ? 50 : max > 20 ? 10 : 5;
+                  return Math.ceil(max / step) * step;
+                },
+              ]}
               tickCount={4}
               allowDecimals={false}
               tick={t.axisTick}

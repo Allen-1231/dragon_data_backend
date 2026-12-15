@@ -23,11 +23,21 @@ const SERIES = [
 /**
  * 產業趨勢折線圖：勞動部 2022～2025 統計（/api/job/trend）。
  */
-const IndustryTrendChart = ({ isDark, height = 420 }) => {
+const IndustryTrendChart = ({ isDark, height = 420, filters = {} }) => {
   const t = chartTheme(isDark);
   const [metricKey, setMetricKey] = useState('salary_month');
   const metric = METRICS.find((m) => m.value === metricKey);
   const trend = useApi('/api/job/trend');
+
+  const visibleSeries = useMemo(
+    () =>
+      SERIES.filter(
+        (s) =>
+          (!filters.industry || s.industry === filters.industry) &&
+          (!filters.category || s.job_cate === filters.category),
+      ),
+    [filters.industry, filters.category],
+  );
 
   // 轉成一年一列：{ year, 程式設計業・資訊專業人員: 值, ... }
   const rows = useMemo(() => {
@@ -35,13 +45,13 @@ const IndustryTrendChart = ({ isDark, height = 420 }) => {
     const years = [...new Set(trend.data.map((r) => r.year))].sort();
     return years.map((year) => {
       const row = { year };
-      SERIES.forEach((s) => {
+      visibleSeries.forEach((s) => {
         const hit = trend.data.find((r) => r.year === year && r.industry === s.industry && r.job_cate === s.job_cate);
         row[s.name] = hit ? hit[metricKey] : null;
       });
       return row;
     });
-  }, [trend.data, metricKey]);
+  }, [trend.data, metricKey, visibleSeries]);
 
   return (
     <ChartCard
@@ -57,6 +67,7 @@ const IndustryTrendChart = ({ isDark, height = 420 }) => {
       }
       loading={trend.loading}
       error={trend.error}
+      empty={!trend.loading && !trend.error && (!rows || rows.length === 0 || visibleSeries.length === 0)}
       height={height}
       chart={
         <ResponsiveContainer debounce={CHART_RESIZE_DEBOUNCE}>
@@ -70,16 +81,19 @@ const IndustryTrendChart = ({ isDark, height = 420 }) => {
               formatter={(v, name) => [`${formatNumber(v)} ${metric.unit}`, name]}
             />
             <Legend {...t.legend} verticalAlign="top" height={56} />
-            {SERIES.map((s, i) => (
-              <Line
-                key={s.name}
-                dataKey={s.name}
-                stroke={t.series[i]}
-                strokeWidth={2}
-                dot={{ r: 4, fill: t.series[i], stroke: t.surface, strokeWidth: 2 }}
-                activeDot={{ r: 6, stroke: t.surface, strokeWidth: 2 }}
-              />
-            ))}
+            {visibleSeries.map((s) => {
+              const color = t.series[SERIES.indexOf(s)];
+              return (
+                <Line
+                  key={s.name}
+                  dataKey={s.name}
+                  stroke={color}
+                  strokeWidth={2}
+                  dot={{ r: 4, fill: color, stroke: t.surface, strokeWidth: 2 }}
+                  activeDot={{ r: 6, stroke: t.surface, strokeWidth: 2 }}
+                />
+              );
+            })}
           </LineChart>
         </ResponsiveContainer>
       }

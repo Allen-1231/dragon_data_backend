@@ -1,3 +1,9 @@
+import { useState } from 'react';
+import { Button, Card, Select, Space } from 'antd';
+import { ReloadOutlined } from '@ant-design/icons';
+
+import { useApi } from '../api';
+import { SKILLS } from '../charts/ChartTheme';
 import SalarySummaryTiles from '../components/SalarySummaryTiles';
 import SkillRankChart from '../charts/SkillRankChart';
 import SkillSalaryChart from '../charts/SkillSalaryChart';
@@ -6,20 +12,112 @@ import CitySkillChart from '../charts/CitySkillChart';
 import SalaryDistChart from '../charts/SalaryDistChart';
 import IndustryTrendChart from '../charts/IndustryTrendChart';
 
-// 圖表總覽：集中呈現所有儀表板圖表；之後新增其他圖表元件時，可直接在此加入
-const OverviewPage = ({ isDark }) => (
-  <div style={{ display: 'grid', gap: 24 }}>
-    <SalarySummaryTiles />
-    <div className="chart-grid">
-      <SkillRankChart isDark={isDark} height={360} />
-      <SkillSalaryChart isDark={isDark} height={360} />
-      <CityJobChart isDark={isDark} height={420} />
-      <CitySkillChart isDark={isDark} height={420} />
-      <SalaryDistChart isDark={isDark} height={380} />
-      <IndustryTrendChart isDark={isDark} height={380} />
-      {/* 之後新增其他圖表元件，可直接加在這裡，例如：<NewChart isDark={isDark} /> */}
+const SALARY_TYPES = ['月薪', '年薪', '時薪', '面議'];
+const SOURCES = [
+  { value: 'yourator', label: 'Yourator' },
+  { value: 'ipas', label: 'iPAS' },
+];
+const INDUSTRIES = [
+  { value: '電腦程式設計、諮詢及相關服務業', label: '程式設計、諮詢及相關服務業' },
+  { value: '資訊服務業', label: '資訊服務業' },
+];
+const CATEGORIES = ['資訊專業人員', '資訊管理維護技術員'];
+
+const INITIAL_FILTERS = {
+  city: undefined,
+  skill: undefined,
+  stype: undefined,
+  source: undefined,
+  industry: undefined,
+  category: undefined,
+};
+
+// 圖表總覽：集中呈現所有儀表板圖表；上方篩選列可連動更新底下所有統計與圖表
+const OverviewPage = ({ isDark }) => {
+  const [filters, setFilters] = useState(INITIAL_FILTERS);
+  const cities = useApi('/api/job/city');
+
+  const updateFilter = (key) => (value) => {
+    setFilters((prev) => ({ ...prev, [key]: value }));
+  };
+  const hasFilters = Object.values(filters).some((v) => v != null && v !== '');
+
+  return (
+    <div style={{ display: 'grid', gap: 24 }}>
+      <Card size="small">
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+          <Space wrap size={[12, 12]}>
+            <Select
+              allowClear
+              placeholder="全部縣市"
+              style={{ width: 160 }}
+              value={filters.city}
+              onChange={updateFilter('city')}
+              options={cities.data?.map((c) => ({ value: c.city, label: `${c.city}（${c.amount}）` }))}
+            />
+            <Select
+              allowClear
+              placeholder="全部技能"
+              style={{ width: 140 }}
+              value={filters.skill}
+              onChange={updateFilter('skill')}
+              options={SKILLS.map((s) => ({ value: s, label: s }))}
+            />
+            <Select
+              allowClear
+              placeholder="全部薪資類型"
+              style={{ width: 150 }}
+              value={filters.stype}
+              onChange={updateFilter('stype')}
+              options={SALARY_TYPES.map((s) => ({ value: s, label: s }))}
+            />
+            <Select
+              allowClear
+              placeholder="全部來源"
+              style={{ width: 140 }}
+              value={filters.source}
+              onChange={updateFilter('source')}
+              options={SOURCES}
+            />
+            <Select
+              allowClear
+              placeholder="趨勢：全部行業"
+              style={{ width: 220 }}
+              value={filters.industry}
+              onChange={updateFilter('industry')}
+              options={INDUSTRIES}
+            />
+            <Select
+              allowClear
+              placeholder="趨勢：全部職類"
+              style={{ width: 190 }}
+              value={filters.category}
+              onChange={updateFilter('category')}
+              options={CATEGORIES.map((c) => ({ value: c, label: c }))}
+            />
+          </Space>
+          <Button
+            icon={<ReloadOutlined />}
+            disabled={!hasFilters}
+            onClick={() => setFilters(INITIAL_FILTERS)}
+          >
+            重設篩選
+          </Button>
+        </div>
+      </Card>
+
+      <SalarySummaryTiles filters={filters} />
+      <div className="chart-grid">
+        <SkillRankChart isDark={isDark} height={360} filters={filters} />
+        <SkillSalaryChart isDark={isDark} height={360} filters={filters} />
+        <CityJobChart isDark={isDark} height={420} filters={filters} />
+        <CitySkillChart isDark={isDark} height={420} filters={filters} />
+        <SalaryDistChart isDark={isDark} height={380} filters={filters} />
+        <IndustryTrendChart isDark={isDark} height={380} filters={filters} />
+        {/* 之後新增其他圖表元件，可直接加在這裡，例如：<NewChart isDark={isDark} filters={filters} /> */}
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 export default OverviewPage;

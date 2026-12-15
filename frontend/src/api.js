@@ -33,3 +33,12 @@ export function useApi(path) {
     loading: result.path !== path,
   };
 }
+
+// 依前端篩選條件判斷單筆職缺是否符合（縣市、薪資類型、來源）
+export function matchesJobFilters(job, filters = {}) {
+  return (
+    (!filters.city || job.city === filters.city) &&
+    (!filters.stype || job.salary_type === filters.stype) &&
+    (!filters.source || job.job_id?.startsWith(`${filters.source}_`))
+  );
+}
