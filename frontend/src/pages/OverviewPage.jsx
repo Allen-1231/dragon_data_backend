@@ -8,9 +8,11 @@ import SalarySummaryTiles from '../components/SalarySummaryTiles';
 import SkillRankChart from '../charts/SkillRankChart';
 import SkillSalaryChart from '../charts/SkillSalaryChart';
 import CityJobChart from '../charts/CityJobChart';
-import CitySkillChart from '../charts/CitySkillChart';
+import RegionSkillShareChart from '../charts/RegionSkillShareChart';
+import SalaryTypePieChart from '../charts/SalaryTypePieChart';
 import SalaryDistChart from '../charts/SalaryDistChart';
-import IndustryTrendChart from '../charts/IndustryTrendChart';
+import SalaryTrendChart from '../charts/SalaryTrendChart';
+import HeadcountIndexChart from '../charts/HeadcountIndexChart';
 
 const SALARY_TYPES = ['月薪', '年薪', '時薪', '面議'];
 const SOURCES = [
@@ -108,12 +110,15 @@ const OverviewPage = ({ isDark }) => {
 
       <SalarySummaryTiles filters={filters} />
       <div className="chart-grid">
+        {/* 每兩張一列，對應四個導覽頁：技能需求、地區分布、薪資分布、產業趨勢 */}
         <SkillRankChart isDark={isDark} height={360} filters={filters} />
         <SkillSalaryChart isDark={isDark} height={360} filters={filters} />
         <CityJobChart isDark={isDark} height={420} filters={filters} />
-        <CitySkillChart isDark={isDark} height={420} filters={filters} />
+        <RegionSkillShareChart isDark={isDark} height={420} filters={filters} />
+        <SalaryTypePieChart isDark={isDark} height={380} filters={filters} />
         <SalaryDistChart isDark={isDark} height={380} filters={filters} />
-        <IndustryTrendChart isDark={isDark} height={380} filters={filters} />
+        <SalaryTrendChart isDark={isDark} height={380} filters={filters} />
+        <HeadcountIndexChart isDark={isDark} height={380} filters={filters} />
         {/* 之後新增其他圖表元件，可直接加在這裡，例如：<NewChart isDark={isDark} filters={filters} /> */}
       </div>
     </div>

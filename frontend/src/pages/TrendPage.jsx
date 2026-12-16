@@ -1,9 +1,11 @@
-import IndustryTrendChart from '../charts/IndustryTrendChart';
+import SalaryTrendChart from '../charts/SalaryTrendChart';
+import HeadcountIndexChart from '../charts/HeadcountIndexChart';
 
-// 產業趨勢：勞動部 2022～2025 統計（/api/job/trend）
+// 產業趨勢：勞動部 2022～2025 統計（/api/job/trend），左看薪資、右看人數
 const TrendPage = ({ isDark }) => (
-  <div style={{ display: 'grid', gap: 24 }}>
-    <IndustryTrendChart isDark={isDark} height={420} />
+  <div className="chart-grid">
+    <SalaryTrendChart isDark={isDark} height={420} />
+    <HeadcountIndexChart isDark={isDark} height={420} />
   </div>
 );
 
