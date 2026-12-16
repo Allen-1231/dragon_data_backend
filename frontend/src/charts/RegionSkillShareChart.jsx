@@ -80,8 +80,6 @@ const RegionSkillShareChart = ({ isDark, height = 420, filters = {} }) => {
       .filter((row) => row.total > 0);
   }, [res.data, filters.city, visibleSkills, showShare]);
 
-  const mergeNote = MIN_N > 0 && !filters.city ? `；標籤數少於 ${MIN_N} 的區域合併為「${OTHER}」` : '';
-
   return (
     <ChartCard
       title={showShare ? '區域技能占比' : `各區域「${filters.skill}」標籤數`}

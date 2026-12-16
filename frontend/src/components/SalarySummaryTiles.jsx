@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Card, Col, Row, Statistic } from 'antd';
 
-import { matchesJobFilters, useApi } from '../api';
+import { matchesJobFilters, medianMonthlySalary, useApi } from '../api';
 import { formatNumber, formatPercent } from '../charts/ChartTheme';
 
 /**
@@ -18,12 +18,16 @@ const SalarySummaryTiles = ({ filters = {} }) => {
   const hasData = Array.isArray(filteredJobs);
   const total = filteredJobs?.length ?? 0;
   const countBy = (type) => filteredJobs?.filter((j) => j.salary_type === type).length ?? 0;
-  const monthly = countBy('月薪');
+  const median = hasData ? medianMonthlySalary(filteredJobs) : null;
   const negotiable = countBy('面議');
 
   const tiles = [
     { title: '職缺總數', value: hasData ? formatNumber(total) : '—' },
-    { title: '標示月薪', value: hasData ? formatNumber(monthly) : '—', suffix: total ? `（${formatPercent(monthly / total)}）` : '' },
+    {
+      title: '月薪中位數',
+      value: median ? (median.value / 10000).toFixed(1) : '—',
+      suffix: median ? `萬` : '',
+    },
     { title: '薪資面議', value: hasData ? formatNumber(negotiable) : '—', suffix: total ? `（${formatPercent(negotiable / total)}）` : '' },
   ];
 

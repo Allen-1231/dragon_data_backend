@@ -4,9 +4,9 @@ import { ReloadOutlined } from '@ant-design/icons';
 
 import { useApi } from '../api';
 import { SKILLS } from '../charts/ChartTheme';
-import SalarySummaryTiles from '../components/SalarySummaryTiles';
+import OverviewSummaryTiles from '../components/OverviewSummaryTiles';
 import SkillRankChart from '../charts/SkillRankChart';
-import SkillSalaryChart from '../charts/SkillSalaryChart';
+import SkillScatterChart from '../charts/SkillScatterChart';
 import CityJobChart from '../charts/CityJobChart';
 import RegionSkillShareChart from '../charts/RegionSkillShareChart';
 import SalaryTypePieChart from '../charts/SalaryTypePieChart';
@@ -108,11 +108,11 @@ const OverviewPage = ({ isDark }) => {
         </div>
       </Card>
 
-      <SalarySummaryTiles filters={filters} />
+      <OverviewSummaryTiles filters={filters} />
       <div className="chart-grid">
         {/* 每兩張一列，對應四個導覽頁：技能需求、地區分布、薪資分布、產業趨勢 */}
         <SkillRankChart isDark={isDark} height={360} filters={filters} />
-        <SkillSalaryChart isDark={isDark} height={360} filters={filters} />
+        <SkillScatterChart isDark={isDark} height={360} filters={filters} />
         <CityJobChart isDark={isDark} height={420} filters={filters} />
         <RegionSkillShareChart isDark={isDark} height={420} filters={filters} />
         <SalaryTypePieChart isDark={isDark} height={380} filters={filters} />

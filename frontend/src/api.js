@@ -42,3 +42,16 @@ export function matchesJobFilters(job, filters = {}) {
     (!filters.source || job.job_id?.startsWith(`${filters.source}_`))
   );
 }
+
+// 月薪職缺的薪資中位數：每筆取（下限＋上限）÷ 2，再取中間值。回傳 { value, n }，沒有月薪職缺時回傳 null
+export function medianMonthlySalary(jobs) {
+  const mids = jobs
+    .filter((j) => j.salary_type === '月薪' && j.salary_min != null && j.salary_max != null)
+    .map((j) => (j.salary_min + j.salary_max) / 2)
+    .sort((a, b) => a - b);
+  if (mids.length === 0) return null;
+
+  const mid = Math.floor(mids.length / 2);
+  const value = mids.length % 2 ? mids[mid] : (mids[mid - 1] + mids[mid]) / 2;
+  return { value, n: mids.length };
+}
