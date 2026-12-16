@@ -56,7 +56,6 @@ const IndustryTrendChart = ({ isDark, height = 420, filters = {} }) => {
   return (
     <ChartCard
       title={`產業趨勢：${metric.label}`}
-      subtitle="資料來源：勞動部 2022～2025 年度統計"
       extra={
         <Segmented
           size="small"

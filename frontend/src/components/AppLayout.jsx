@@ -24,7 +24,7 @@ const { Header, Content, Sider } = Layout;
 
 // 選單項目與對應頁面
 const PAGES = [
-  { key: 'overview', icon: DashboardOutlined, label: '圖表總覽', page: OverviewPage },
+  { key: 'overview', icon: DashboardOutlined, label: 'Dashboard', page: OverviewPage },
   { key: 'skills', icon: BarChartOutlined, label: '技能需求', page: SkillsPage },
   { key: 'city', icon: EnvironmentOutlined, label: '地區分布', page: CityPage },
   { key: 'salary', icon: DollarOutlined, label: '薪資分布', page: SalaryPage },
@@ -95,7 +95,7 @@ const AppLayout = ({ theme, setTheme }) => {
             color: 'transparent',
           }}
         >
-          台灣 Python／AI 工程師職缺與技能需求分析系統
+          台灣 Python / AI 工程師職缺與技能需求分析系統
         </h1>
         <Button
           type="text"

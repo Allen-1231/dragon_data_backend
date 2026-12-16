@@ -33,7 +33,6 @@ const CityJobChart = ({ isDark, height = 480, filters = {} }) => {
   return (
     <ChartCard
       title="各縣市職缺數"
-      subtitle="排除未標地點與海外職缺"
       loading={res.loading}
       error={res.error}
       empty={!res.loading && !res.error && (!rows || rows.length === 0)}

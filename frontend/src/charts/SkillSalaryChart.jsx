@@ -36,7 +36,6 @@ const SkillSalaryChart = ({ isDark, height = 360, filters = {} }) => {
   return (
     <ChartCard
       title="各技能平均月薪範圍"
-      subtitle="只計入標示月薪的職缺；長條左端是平均下限、右端是平均上限"
       loading={salary.loading}
       error={salary.error}
       empty={!salary.loading && !salary.error && (!salaryRows || salaryRows.length === 0)}

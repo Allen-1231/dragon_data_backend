@@ -35,8 +35,7 @@ const CitySkillChart = ({ isDark, height = 480, filters = {} }) => {
 
   return (
     <ChartCard
-      title="各縣市的技能需求"
-      subtitle="同一職缺可能要求多項技能"
+      title="各縣市技能需求"
       loading={skillCity.loading}
       error={skillCity.error}
       empty={!skillCity.loading && !skillCity.error && (!skillCityRows || skillCityRows.length === 0)}

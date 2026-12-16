@@ -23,7 +23,6 @@ const SkillRankChart = ({ isDark, height = 360, filters = {} }) => {
   return (
     <ChartCard
       title="技能需求排行"
-      subtitle="每個技能被多少職缺要求（Yourator＋iPAS）"
       loading={skills.loading}
       error={skills.error}
       empty={!skills.loading && !skills.error && (!rows || rows.length === 0)}

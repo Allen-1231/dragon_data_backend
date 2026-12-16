@@ -1,0 +1,31 @@
+# 機密
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.keystore
+google-services.json
+GoogleService-Info.plist
+secrets/
+
+# 套件與建置產物（很大，AI 看了只會浪費額度）
+node_modules/
+.expo/
+dist/
+build/
+android/app/build/
+ios/Pods/
+__pycache__/
+.venv/
+
+# 鎖定檔（又長又沒資訊）
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# 圖片、字型、影音
+assets/images/
+assets/fonts/
+*.mp4
+*.zip

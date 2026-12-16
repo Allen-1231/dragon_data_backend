@@ -38,7 +38,6 @@ const SalaryDistChart = ({ isDark, height = 360, filters = {} }) => {
   return (
     <ChartCard
       title="月薪分布"
-      subtitle="以（月薪下限＋上限）÷ 2 分組，每 1 萬一個區間；面議、年薪、時薪不列入"
       loading={res.loading}
       error={res.error}
       empty={!res.loading && !res.error && (!rows || rows.length === 0)}
