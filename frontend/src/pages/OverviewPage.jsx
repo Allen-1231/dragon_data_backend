@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, Select, Space } from 'antd';
+import { Button, Card, Select, Space, theme as antdTheme } from 'antd';
 import { ReloadOutlined } from '@ant-design/icons';
 
 import { useApi } from '../api';
@@ -37,6 +37,9 @@ const INITIAL_FILTERS = {
 // 圖表總覽：集中呈現所有儀表板圖表；上方篩選列可連動更新底下所有統計與圖表
 const OverviewPage = ({ isDark }) => {
   const [filters, setFilters] = useState(INITIAL_FILTERS);
+  const {
+    token: { colorBgLayout },
+  } = antdTheme.useToken();
   const cities = useApi('/api/job/city');
 
   const updateFilter = (key) => (value) => {
@@ -46,6 +49,8 @@ const OverviewPage = ({ isDark }) => {
 
   return (
     <div style={{ display: 'grid', gap: 24 }}>
+      {/* 篩選列固定在視窗上方：捲動時仍看得到；底色用頁面背景色，才不會透出底下的圖 */}
+      <div style={{ position: 'sticky', top: 0, zIndex: 10, background: colorBgLayout, padding: '12px 0', margin: '-12px 0' }}>
       <Card size="small">
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
           <Space wrap size={[12, 12]}>
@@ -107,6 +112,7 @@ const OverviewPage = ({ isDark }) => {
           </Button>
         </div>
       </Card>
+      </div>
 
       <OverviewSummaryTiles filters={filters} />
       <div className="chart-grid">
