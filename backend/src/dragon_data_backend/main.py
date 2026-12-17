@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from dragon_data_backend.database.connection import get_api_connection
 from fastapi.middleware.cors import CORSMiddleware
+import os
 
 app = FastAPI(
     title="台灣 Python / AI 工程師職缺與技能需求與產業趨勢",
@@ -18,10 +19,13 @@ app = FastAPI(
     version="0.1.0"
 )
 
+# 讓 CORS 白名單除了本機網址，還能從環境變數加入 Vercel 網址，不用把雲端網址寫死在程式裡
+extra = os.environ.get("ALLOWED_ORIGINS", "")
+
 origins = [
     "http://localhost:5173",
     "http://127.0.0.1:5173"
-]
+] + [o.strip() for o in extra.split(",") if o.strip()]
 
 app.add_middleware(
     CORSMiddleware,

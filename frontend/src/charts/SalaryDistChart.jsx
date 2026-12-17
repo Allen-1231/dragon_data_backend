@@ -8,7 +8,7 @@ import { CHART_RESIZE_DEBOUNCE, chartTheme, formatNumber } from './ChartTheme';
 /**
  * 月薪區間分布長條圖（/api/job/salary；有條件篩選時改由 /api/job/info 前端彙整）。
  */
-const SalaryDistChart = ({ isDark, height = 360, filters = {} }) => {
+const SalaryDistChart = ({ isDark, height = 420, filters = {} }) => {
   const t = chartTheme(isDark);
   const useJobDetails = Boolean(filters.city || filters.stype || filters.source);
   const res = useApi(useJobDetails ? '/api/job/info' : '/api/job/salary');

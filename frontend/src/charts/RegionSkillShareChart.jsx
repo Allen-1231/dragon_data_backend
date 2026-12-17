@@ -29,7 +29,7 @@ const normalizeCity = (city) => String(city ?? '').replace('台', '臺');
  * 這裡的「筆」是技能標籤數（一筆職缺可有多個技能），不是職缺數。
  * 選了技能篩選時，改成顯示該技能在各區域的標籤數（只剩一種技能，占比沒有意義）。
  */
-const RegionSkillShareChart = ({ isDark, height = 420, filters = {} }) => {
+const RegionSkillShareChart = ({ isDark, height = '70vh', filters = {} }) => {
   const t = chartTheme(isDark);
   const res = useApi('/api/job/skills/city');
   const showShare = !filters.skill;

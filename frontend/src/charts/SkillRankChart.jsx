@@ -8,7 +8,7 @@ import { CHART_RESIZE_DEBOUNCE, chartTheme, formatNumber, formatPercent } from '
 /**
  * 技能需求排行長條圖（/api/job/skills）。
  */
-const SkillRankChart = ({ isDark, height = 360, filters = {} }) => {
+const SkillRankChart = ({ isDark, height = '70vh', filters = {} }) => {
   const t = chartTheme(isDark);
   const skills = useApi('/api/job/skills');
 

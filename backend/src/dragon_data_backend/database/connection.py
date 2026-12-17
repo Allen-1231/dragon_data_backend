@@ -1,16 +1,17 @@
-from dotenv import dotenv_values
+import os
+from dotenv import load_dotenv
 import mysql.connector
 
-config = dotenv_values(".env")
+load_dotenv()   # 本機有 .env 就載入；Render 沒有 .env 也不會報錯
 
 # 爬蟲寫入資料庫用
 def get_write_connection():
     con = mysql.connector.connect(
-        host=config["CONNECT_HOST"],
-        port=int(config["CONNECT_PORT"]),
-        user=config["CONNECT_USER"],
-        password=config["CONNECT_PWD"],
-        database=config["CONNECT_DATABASE"]
+        host=os.getenv("CONNECT_HOST"),
+        port=int(os.getenv("CONNECT_PORT")),
+        user=os.getenv("CONNECT_USER"),
+        password=os.getenv("CONNECT_PWD"),
+        database=os.getenv("CONNECT_DATABASE")
     )
 
     return con
@@ -18,11 +19,11 @@ def get_write_connection():
 # API 連線用
 def get_api_connection():
     con = mysql.connector.connect(
-        host=config["DB_HOST"],
-        port=int(config["DB_PORT"]),
-        user=config["DB_USER"],
-        password=config["DB_PWD"],
-        database=config["DB_DATABASE"]
+        host=os.getenv("DB_HOST"),
+        port=int(os.getenv("DB_PORT")),
+        user=os.getenv("DB_USER"),
+        password=os.getenv("DB_PWD"),
+        database=os.getenv("DB_DATABASE")
     )
 
     return con

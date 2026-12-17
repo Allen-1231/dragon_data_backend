@@ -8,7 +8,7 @@ import { CHART_RESIZE_DEBOUNCE, chartTheme, formatNumber, formatPercent } from '
 /**
  * 薪資型態占比圓餅圖（/api/job/info）。
  */
-const SalaryTypePieChart = ({ isDark, height = 360, filters = {} }) => {
+const SalaryTypePieChart = ({ isDark, height = 420, filters = {} }) => {
   const t = chartTheme(isDark);
   const res = useApi('/api/job/info');
 

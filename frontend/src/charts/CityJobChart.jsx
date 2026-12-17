@@ -8,7 +8,7 @@ import { CHART_RESIZE_DEBOUNCE, chartTheme, formatNumber } from './ChartTheme';
 /**
  * 各縣市職缺數長條圖（/api/job/city；有進階篩選時改由 /api/job/info 前端彙整）。
  */
-const CityJobChart = ({ isDark, height = 480, filters = {} }) => {
+const CityJobChart = ({ isDark, height = '70vh', filters = {} }) => {
   const t = chartTheme(isDark);
   const useJobDetails = Boolean(filters.stype || filters.source);
   const res = useApi(useJobDetails ? '/api/job/info' : '/api/job/city');

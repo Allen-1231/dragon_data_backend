@@ -11,7 +11,7 @@ import { CHART_RESIZE_DEBOUNCE, chartTheme, formatNumber } from './ChartTheme';
  * Y 軸 = 平均月薪（/api/job/skills/salary 的 (avg_min + avg_max) / 2）
  * 兩支 API 都用 skill_demand 當共同欄位，在前端合併。
  */
-const SkillScatterChart = ({ isDark, height = 360, filters = {} }) => {
+const SkillScatterChart = ({ isDark, height = '70vh', filters = {} }) => {
   const t = chartTheme(isDark);
   const skills = useApi('/api/job/skills');
   const salary = useApi('/api/job/skills/salary');
