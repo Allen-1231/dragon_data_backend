@@ -20,7 +20,7 @@ app = FastAPI(
 )
 
 # 讓 CORS 白名單除了本機網址，還能從環境變數加入 Vercel 網址，不用把雲端網址寫死在程式裡
-extra = os.environ.get("ALLOWED_ORIGINS", "")
+extra = os.getenv("ALLOWED_ORIGINS", "")
 
 origins = [
     "http://localhost:5173",
