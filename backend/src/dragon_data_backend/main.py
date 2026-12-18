@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from dragon_data_backend.database.connection import get_api_connection
 from fastapi.middleware.cors import CORSMiddleware
 import os
+from dragon_data_backend.chat import router as chat_router
 
 app = FastAPI(
     title="台灣 Python / AI 工程師職缺與技能需求與產業趨勢",
@@ -30,9 +31,11 @@ origins = [
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
-    allow_methods=["GET"],
+    allow_methods=["GET", "POST"],
     allow_headers=["*"]
 )
+
+app.include_router(chat_router)
 
 # 根路由
 @app.get("/")
