@@ -46,7 +46,6 @@ const SkillScatterChart = ({ isDark, height = '70vh', filters = {} }) => {
   return (
     <ChartCard
       title="技能需求量 × 平均月薪"
-      subtitle="越右邊越多人要、越上面薪水越高；薪資只計入標示月薪的職缺，樣本少時僅供參考"
       loading={loading}
       error={error}
       empty={!loading && !error && (!rows || rows.length === 0)}
