@@ -19,6 +19,7 @@ import CityPage from '../pages/CityPage';
 import SalaryPage from '../pages/SalaryPage';
 import TrendPage from '../pages/TrendPage';
 import JobsPage from '../pages/JobsPage';
+import ChatWidget from './ChatWidget';
 
 const { Header, Content, Sider } = Layout;
 
@@ -115,6 +116,7 @@ const AppLayout = ({ theme, setTheme }) => {
           <Page isDark={isDark} />
         </Content>
       </Layout>
+      <ChatWidget />
     </Layout>
   );
 };
