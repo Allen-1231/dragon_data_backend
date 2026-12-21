@@ -38,7 +38,7 @@ app.add_middleware(
 app.include_router(chat_router)
 
 # 根路由
-@app.get("/")
+@app.get("/", tags=["根路由"], summary="可查看此服務當前狀態")
 def get_root():
     return {
         "message": "歡迎來到台灣工程師職缺技能 API",
