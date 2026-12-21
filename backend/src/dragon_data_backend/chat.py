@@ -6,7 +6,7 @@ from google import genai
 from google.genai import types, errors
 from dragon_data_backend.database.connection import get_api_connection
 
-router = APIRouter(prefix="/api/chat", tags=["AI 助理"])
+router = APIRouter(prefix="/api/chat", tags=["Gemini API AI 助理"])
 
 class ChatRequest(BaseModel):
     question: str = Field(min_length=1, max_length=300)

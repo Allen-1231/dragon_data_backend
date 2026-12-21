@@ -46,7 +46,7 @@ def get_root():
     }
 
 # 產業趨勢, trend 表直接照搬
-@app.get("/api/job/trend")
+@app.get("/api/job/trend", tags=["產業趨勢"], summary="產業的發展趨勢")
 def get_trend(
     year: int | None = None,   # 用 | None = None 來讓它是可選參數
     industry: str | None = None,
@@ -84,7 +84,7 @@ def get_trend(
     }
 
 # 技能需求排行
-@app.get("/api/job/skills")
+@app.get("/api/job/skills", tags=["職缺分析"], summary="技能需求排行")
 def get_skills(
     skill: str | None = None
 ):
@@ -120,7 +120,7 @@ def get_skills(
     }
 
 # 工作職缺細項, jobs 表直接照搬
-@app.get("/api/job/info")
+@app.get("/api/job/info", tags=["職缺分析"], summary="職缺明細")
 def get_info(
     city: str | None = None,   # 用 | None = None 來讓它是可選參數
     stype: str | None = None
@@ -152,7 +152,7 @@ def get_info(
     }
 
 # 平均月薪與技能分析
-@app.get("/api/job/skills/salary")
+@app.get("/api/job/skills/salary", tags=["職缺分析"], summary="技能與平均月薪")
 def get_skills_and_salary(
     skill: str | None = None
 ):
@@ -183,7 +183,7 @@ def get_skills_and_salary(
     }
 
 # 地點與技能分析 (分組長條圖)
-@app.get("/api/job/skills/city")
+@app.get("/api/job/skills/city", tags=["職缺分析"], summary="技能與縣市分布")
 def get_skills_and_city(
     skill: str | None = None
 ):
@@ -227,7 +227,7 @@ def get_skills_and_city(
     }
 
 # 薪資分佈, 以薪資高低平均來算, 每 10000 為一個區間 (只看月薪)
-@app.get("/api/job/salary")
+@app.get("/api/job/salary", tags=["職缺分析"], summary="月薪分布")
 def get_salary():
     # FLOOR(): 向下取整數
     # LEAST(): 取兩者中最小的值, 如下跟 100000 比, 因為以 100000 作為分水嶺, 超過 10 萬都歸類於 10 萬這個區間
@@ -265,7 +265,7 @@ def get_salary():
     }
 
 # 地點與職缺數量
-@app.get("/api/job/city")
+@app.get("/api/job/city", tags=["職缺分析"], summary="縣市職缺數")
 def get_city(
     city: str | None = None
 ):
