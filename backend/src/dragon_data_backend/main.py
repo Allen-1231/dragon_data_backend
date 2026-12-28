@@ -37,13 +37,13 @@ app.add_middleware(
 
 app.include_router(chat_router)
 
-# 根路由
-@app.get("/", tags=["根路由"], summary="可查看此服務當前狀態")
-def get_root():
-    return {
-        "message": "歡迎來到台灣工程師職缺技能 API",
-        "status": "OK",
-    }
+# # 根路由
+# @app.get("/", tags=["根路由"], summary="可查看此服務當前狀態")
+# def get_root():
+#     return {
+#         "message": "歡迎來到台灣工程師職缺技能 API",
+#         "status": "OK",
+#     }
 
 # 產業趨勢, trend 表直接照搬
 @app.get("/api/job/trend", tags=["產業趨勢"], summary="產業的發展趨勢")
@@ -293,3 +293,21 @@ def get_city(
         "count": len(rows),
         "data": rows
     }
+
+# =============================== #
+# 為了部署到學校公用 Linux 伺服器而多新增的程式碼設定
+# 屆時將前端 React 打包的 dist 資料夾移動到 backend 下後，會去找它
+from pathlib import Path
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+
+DIST = Path(os.getenv("DIST_DIR", Path(__file__).resolve().parents[2] / "dist"))
+if DIST.exists():
+    app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def spa(full_path: str):
+        f = (DIST / full_path).resolve()
+        if full_path and f.is_file() and f.is_relative_to(DIST.resolve()):
+            return FileResponse(f)
+        return FileResponse(DIST / "index.html")
